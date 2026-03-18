@@ -1,67 +1,67 @@
 
 # SSH Key Manager
 
-🚀 一键生成、部署、管理SSH密钥的神器！
+🚀 A one-stop tool for SSH key generation, deployment, and management!
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.7+](https://img.shields.io/badge/python-3.7+-blue.svg)](https://www.python.org/downloads/)
 
-## 为什么需要这个工具？
+## Why This Tool?
 
-😫 **痛点场景：**
-- 每次配新服务器都要搜 `ssh-keygen` 参数
-- 管理100台服务器，27个 `id_rsa` 文件，不知道哪个对应哪个
-- 公司要求90天换密钥，直接摆烂了
-- Mac重装系统忘了备份密钥，看着100多台服务器欲哭无泪
+😫 **Pain Points:**
+- Searching for `ssh-keygen` parameters every time you set up a new server
+- Managing 27 `id_rsa` files for 100 servers, not knowing which is which
+- Company requires key rotation every 90 days, but it's too much hassle
+- Forgetting to backup keys before Mac reinstall, locked out of 100+ servers
 
-✨ **这个工具帮你解决：**
-- ✅ 一键生成SSH密钥，再也不用记参数
-- ✅ 批量管理密钥，支持备注和标签
-- ✅ 一键部署到远程服务器
-- ✅ 加密备份，再也不怕丢密钥
-- ✅ 密钥轮换，轻松满足安全要求
+✨ **This Tool Solves:**
+- ✅ One-click SSH key generation - no more remembering parameters
+- ✅ Batch key management with notes and tags
+- ✅ One-click deployment to remote servers
+- ✅ Encrypted backups - never lose keys again
+- ✅ Key rotation - easily meet security requirements
 
-## 快速开始
+## Quick Start
 
-### 安装依赖
+### Install Dependencies
 
 ```bash
 pip install click cryptography
 ```
 
-### 使用方法
+### Usage
 
 ```bash
-# 生成一个新密钥
+# Generate a new key
 python scripts/ssh-key-manager.py generate --name my-server --comment "My production server" --tags production
 
-# 列出所有密钥
+# List all keys
 python scripts/ssh-key-manager.py list
 
-# 部署密钥到远程服务器
+# Deploy key to remote server
 python scripts/ssh-key-manager.py deploy --name my-server --host user@example.com
 
-# 备份密钥（加密）
+# Backup key (encrypted)
 python scripts/ssh-key-manager.py backup --name my-server
 
-# 从备份恢复
+# Restore from backup
 python scripts/ssh-key-manager.py restore --file my-server-20260318-120000.enc
 ```
 
-## 功能特性
+## Features
 
-| 功能 | 描述 |
-|------|------|
-| **密钥生成** | 支持 Ed25519（推荐）和 RSA，一键生成 |
-| **批量管理** | 密钥备注、标签，轻松管理几十上百个密钥 |
-| **一键部署** | 封装 `ssh-copy-id`，一键部署到远程服务器 |
-| **加密备份** | Fernet加密备份，安全可靠 |
-| **密钥轮换** | （计划中）安全的密钥轮换流程 |
-| **多设备同步** | （计划中）密钥在多设备间同步 |
+| Feature | Description |
+|---------|-------------|
+| **Key Generation** | Supports Ed25519 (recommended) and RSA, one-click generation |
+| **Batch Management** | Key notes and tags, easily manage dozens/hundreds of keys |
+| **One-click Deploy** | Wraps `ssh-copy-id`, one-click deployment to remote servers |
+| **Encrypted Backup** | Fernet encrypted backups, secure and reliable |
+| **Key Rotation** | (Planned) Secure key rotation workflow |
+| **Multi-device Sync** | (Planned) Key sync across multiple devices |
 
-## 命令参考
+## Command Reference
 
-### `generate` - 生成密钥
+### `generate` - Generate Key
 
 ```bash
 python scripts/ssh-key-manager.py generate \
@@ -70,99 +70,98 @@ python scripts/ssh-key-manager.py generate \
   --tags production --tags vps
 ```
 
-### `list` - 列出密钥
+### `list` - List Keys
 
 ```bash
 python scripts/ssh-key-manager.py list
 python scripts/ssh-key-manager.py list --tags production
 ```
 
-### `deploy` - 部署密钥
+### `deploy` - Deploy Key
 
 ```bash
 python scripts/ssh-key-manager.py deploy --name my-server --host user@example.com --port 22
 ```
 
-### `edit` - 编辑密钥信息
+### `edit` - Edit Key Info
 
 ```bash
 python scripts/ssh-key-manager.py edit --name my-server --comment "Updated comment" --add-tag important
 ```
 
-### `backup` - 备份密钥
+### `backup` - Backup Key
 
 ```bash
 python scripts/ssh-key-manager.py backup --name my-server --output ~/backups/
 ```
 
-### `restore` - 恢复密钥
+### `restore` - Restore Key
 
 ```bash
 python scripts/ssh-key-manager.py restore --file ~/backups/my-server-20260318-120000.enc --force
 ```
 
-## 目录结构
+## Directory Structure
 
 ```
 ssh-key-manager/
-├── README.md              # 本文件
-├── SKILL.md               # OpenClaw技能说明
-├── _meta.json             # 技能元数据
-├── scripts/               # 脚本目录
-│   ├── ssh-key-manager.py # 主程序
-│   ├── requirements.txt   # Python依赖
-│   ├── key_generator.py   # 密钥生成模块
-│   ├── key_deploy.py      # 密钥部署模块
-│   ├── key_rotate.py      # 密钥轮换模块
-│   └── key_backup.py      # 密钥备份模块
-└── references/            # 参考文档
-    ├── quickstart.md      # 快速上手指南
-    ├── commands.md        # 完整命令参考
-    ├── examples.md        # 使用示例
-    ├── troubleshooting.md # 故障排查
-    ├── ssh-best-practices.md # SSH最佳实践
-    └── paramiko-guide.md  # Paramiko使用指南
+├── README.md              # This file
+├── SKILL.md               # OpenClaw skill documentation
+├── _meta.json             # Skill metadata
+├── scripts/               # Script directory
+│   ├── ssh-key-manager.py # Main program
+│   ├── requirements.txt   # Python dependencies
+│   ├── key_generator.py   # Key generation module
+│   ├── key_deploy.py      # Key deployment module
+│   ├── key_rotate.py      # Key rotation module
+│   └── key_backup.py      # Key backup module
+└── references/            # Reference documentation
+    ├── quickstart.md      # Quick start guide
+    ├── commands.md        # Complete command reference
+    ├── examples.md        # Usage examples
+    ├── troubleshooting.md # Troubleshooting
+    ├── ssh-best-practices.md # SSH best practices
+    └── paramiko-guide.md  # Paramiko usage guide
 ```
 
-## 技术栈
+## Tech Stack
 
-- **Python 3.7+** - 主要开发语言
-- **Click** - 命令行界面框架
-- **cryptography** - 加密库（Fernet加密）
-- **OpenSSH** - 底层使用系统ssh-keygen/ssh-copy-id
+- **Python 3.7+** - Primary development language
+- **Click** - Command-line interface framework
+- **cryptography** - Encryption library (Fernet encryption)
+- **OpenSSH** - Underlying uses system ssh-keygen/ssh-copy-id
 
-## 常见问题
+## FAQ
 
-### Q: 支持Windows吗？
-A: 目前主要支持Linux和macOS，Windows理论上可以用WSL。
+### Q: Does it support Windows?
+A: Currently primarily supports Linux and macOS. Windows should work with WSL in theory.
 
-### Q: 密钥存在哪里？
-A: 密钥文件存储在 `~/.ssh/`，配置文件在 `~/.ssh/key-manager.json`。
+### Q: Where are keys stored?
+A: Key files are stored in `~/.ssh/`, config file at `~/.ssh/key-manager.json`.
 
-### Q: 备份安全吗？
-A: 使用Fernet（AES-128-CBC + HMAC-SHA256）加密，密码由你自己设置。
+### Q: Are backups secure?
+A: Uses Fernet (AES-128-CBC + HMAC-SHA256) encryption, password is set by you.
 
-## 贡献指南
+## Contributing
 
-欢迎提交Issue和Pull Request！
+Issues and Pull Requests are welcome!
 
-## 路线图
+## Roadmap
 
-- [ ] v0.2.0 - 密钥轮换功能
-- [ ] v0.3.0 - 多设备同步
-- [ ] v0.4.0 - Web UI界面
-- [ ] v1.0.0 - 稳定版发布
+- [ ] v0.2.0 - Key rotation feature
+- [ ] v0.3.0 - Multi-device sync
+- [ ] v0.4.0 - Web UI interface
+- [ ] v1.0.0 - Stable release
 
-## 许可证
+## License
 
-MIT License - 详见 LICENSE 文件
+MIT License - see LICENSE file for details
 
-## 联系方式
+## Contact
 
-- GitHub: https://github.com/yourusername/ssh-key-manager
-- 问题反馈: https://github.com/yourusername/ssh-key-manager/issues
+- GitHub: https://github.com/Jiuwan1997/SSH-key-manager
+- Issues: https://github.com/Jiuwan1997/SSH-key-manager/issues
 
 ---
 
-**如果这个工具帮到了你，别忘了给个 Star ⭐**
-
+**If this tool helped you, don't forget to give a Star ⭐**
